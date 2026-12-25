@@ -294,6 +294,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: ${{ inputs.name }}-Windows${{ runner.arch == 'ARM64' && '-arm64' || '' }}
-          path: ${{ inputs.name }}${{ runner.arch == 'ARM64' && '_arm64' || '' }}.msi
-                ${{ inputs.name }}.exe
+          path: |
+              ${{ inputs.name }}${{ runner.arch == 'ARM64' && '_arm64' || '' }}.msi
+              ${{ inputs.name }}.exe
           retention-days: 3
